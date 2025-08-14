@@ -1,0 +1,35 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ibn: <http://example.org/ibn#> .
+
+ibn:IntentShape
+    a sh:NodeShape ;
+    sh:targetClass ibn:Intent ;
+    
+    sh:property [
+        sh:path ibn:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path ibn:intentType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path ibn:enterpriseId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path ibn:status ;
+        sh:in ("acknowledged" "in-progress" "fulfilled" "failed") ;
+    ] ;
+
+    sh:property [
+        sh:path ibn:characteristic ;
+        sh:minCount 1 ;
+    ] .
